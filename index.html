@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 阿隆師年菜 - 馬吉【嚴選6道經典菜色】特惠組</title>
+<style>
+body {
+font-family: 'Microsoft JhengHei', Arial, sans-serif;
+margin: 0;
+padding: 0;
+background-color: #8a0c0c; /* 深紅色背景 */
+background-image: url('阿隆師.jpg'); /* 替換為阿隆師照片 URL */
+background-size: cover;
+background-attachment: fixed;
+background-blend-mode: multiply;
+color: #fff;
+}
+code
+Code
+.container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: rgba(0, 0, 0, 0.75); /* 半透明黑色遮罩 */
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        border-radius: 10px;
+    }
+
+    header {
+        text-align: center;
+        padding: 40px 0;
+        border-bottom: 2px solid #d4af37; /* 金色分隔線 */
+    }
+
+    h1 {
+        color: #d4af37; /* 金色 */
+        font-size: 2.5em;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px #000;
+    }
+
+    .price-tag {
+        font-size: 1.5em;
+        color: #ffcc00;
+        font-weight: bold;
+        margin: 20px 0;
+    }
+
+    .original-price {
+        text-decoration: line-through;
+        color: #ccc;
+        font-size: 0.8em;
+        margin-right: 10px;
+    }
+
+    .gift-info {
+        background-color: #b22222;
+        padding: 10px;
+        border-radius: 5px;
+        display: inline-block;
+        margin-top: 10px;
+        border: 1px dashed #d4af37;
+    }
+
+    .limited-badge {
+        display: inline-block;
+        background-color: #ff0000;
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-weight: bold;
+        animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+
+    /* 菜色展示區 */
+    .dishes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 40px 0;
+    }
+
+    .dish-card {
+        background-color: #fff;
+        color: #333;
+        border-radius: 8px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.3s;
+    }
+
+    .dish-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .dish-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .dish-card h3 {
+        padding: 15px;
+        margin: 0;
+        text-align: center;
+        background-color: #f8f8f8;
+        border-top: 1px solid #eee;
+    }
+
+    /* 贈品區 */
+    .gift-section {
+        text-align: center;
+        padding: 30px;
+        background: linear-gradient(45deg, #330000, #550000);
+        border-radius: 8px;
+        margin: 20px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .gift-section img {
+        max-width: 150px;
+        border-radius: 5px;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+    }
+
+    /* 預購表單 */
+    .order-form-container {
+        background-color: #fff;
+        color: #333;
+        padding: 30px;
+        border-radius: 8px;
+        margin-top: 40px;
+    }
+
+    .order-form-container h2 {
+        text-align: center;
+        color: #8a0c0c;
+        border-bottom: 2px solid #8a0c0c;
+        padding-bottom: 10px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="date"],
+    select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box; /* 確保 padding 不會撐寬寬度 */
+    }
+
+    .total-price {
+        font-size: 1.5em;
+        color: #b22222;
+        text-align: right;
+        font-weight: bold;
+        margin-top: 20px;
+    }
+
+    button.cta-btn {
+        background-color: #d4af37;
+        color: #000;
+        border: none;
+        padding: 15px 30px;
+        font-size: 1.2em;
+        font-weight: bold;
+        cursor: pointer;
+        width: 100%;
+        border-radius: 5px;
+        margin-top: 20px;
+        transition: background 0.3s;
+    }
+
+    button.cta-btn:hover {
+        background-color: #c5a028;
+    }
+
+    /* 彈跳視窗 Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0,0,0,0.8);
+    }
+
+    .modal-content {
+        background-color: #fff;
+        color: #333;
+        margin: 10% auto;
+        padding: 20px;
+        border: 1px solid #888;
+        width: 80%;
+        max-width: 600px;
+        border-radius: 8px;
+        position: relative;
+    }
+
+    .close {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .close:hover {
+        color: #000;
+    }
+
+    @media (max-width: 600px) {
+        h1 { font-size: 1.8em; }
+        .dishes-grid { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="limited-badge">✨ 2026 年菜限量預購 ✨</div>
+<h1>阿隆師年菜：馬吉【嚴選6道經典菜色】特惠組</h1>
+<p>傳承一甲子的好味道，讓您輕鬆享受圍爐團圓時刻！</p>
+
+<div class="price-tag">
+        <span class="original-price">原價 NT$4,000</span>
+        早鳥優惠價 NT$3,500
+    </div>
+    
+    <div class="gift-info">
+        🎁 獨家贈送：義大利 12點半花草生活紅酒 (價值$600)
+    </div>
+</header>
+
+<!-- 菜色介紹區 -->
+<section>
+    <h2 style="text-align: center; color: #d4af37; margin-top: 40px;">🥢 經典佳餚 點擊查看詳情</h2>
+    <div class="dishes-grid">
+        <!-- 菜色 1 -->
+        <div class="dish-card" onclick="openModal('唐朝一品封(腿庫)', '阿隆師招牌菜；嚴選黑豬後腿庫肉，肥瘦比分布勻稱分明，先將外皮炸至金黃酥脆、逼出多餘油脂，再與傳承一甲子辦桌手法熬時燉滷，皮脆彈不油膩，肉質滑嫩不失彈牙感，唇齒間滿溢滑口膠質，吃多也不感膩口，搭配筍尾乃辦桌一絕。※可當拜拜三牲之一', 'https://i.imgur.com/example1.jpg')">
+            <img src="唐朝一品封.jpg" alt="唐朝一品封(腿庫)">
+            <h3>唐朝一品封(腿庫)</h3>
+        </div>
+         <!-- 菜色 2 -->
+         <div class="dish-card" onclick="openModal('羅漢門魚翅羹', '精選多種高級食材，熬製出濃郁醇厚的湯頭，融合海陸珍味，風味層次豐富。以 扁魚翅、冬粉翅 為主，搭配 蝦仁、蒜頭、紅蘿蔔、山東大白菜、筍絲、柳松菇、金針菇、豬肉、魚漿、香菇 等多樣食材，入口滑順，香氣四溢，湯頭鮮甜濃厚，是宴席與家庭聚餐的經典佳餚。', 'https://i.imgur.com/example2.jpg')">
+            <img src="羅漢門魚翅羹.png" alt="羅漢門魚翅羹">
+            <h3>羅漢門魚翅羹</h3>
+        </div>
+         <!-- 菜色 3 -->
+         <div class="dish-card" onclick="openModal('五味九孔鮑', '一道將 九孔鮑魚 和五種獨特風味融合的精緻料理。選用 新鮮九孔鮑，經過 五味調料 的滷製，將鮑魚的鮮美與五種口感完美結合，帶來 鹹、甜、酸、辣、鮮 的多層次味覺享受。每一口都展現出 鮑魚的彈性與滋味，配合醇厚的醬汁，讓整道菜肴層次分明、口感豐富。', 'https://i.imgur.com/example3.jpg')">
+            <img src="五味九孔鮑.jpg" alt="五味九孔鮑">
+            <h3>五味九孔鮑</h3>
+        </div>
+         <!-- 菜色 4 -->
+         <div class="dish-card" onclick="openModal('紹興醉大蝦', '是一道融合 紹興酒 的獨特風味與 新鮮大蝦 的經典料理，將大蝦的鮮美與紹興酒的醇厚香氣完美結合。選用 大蝦，搭配 紹興酒、香料 和 特製調味料，以醉製的方式慢燉，讓蝦肉充分吸收酒香與香料的精華，呈現出 鮮美、甘醇、微辣 的層次感。這道料理香氣四溢，口感層次豐富，是一道非常適合聚會或宴席的開胃佳肴。', 'https://i.imgur.com/example4.jpg')">
+            <img src="紹興醉大蝦.png" alt="紹興醉大蝦">
+            <h3>紹興醉大蝦</h3>
+        </div>
+         <!-- 菜色 5 -->
+         <div class="dish-card" onclick="openModal('手工八寶丸', '是一道融合傳統與創新的經典料理。這道料理選用 豬肉 和多種 八寶食材，經過精心調製，並使用 豬油網紗 包裹，保留豬肉的鮮嫩與豐富的香氣。八寶食材的多樣性，與豬肉的嫩滑口感互相搭配，營造出濃郁的風味。每顆肉丸都飽滿飽足，香氣四溢，是一道無論是宴席還是日常餐點中都值得一試的美味。', 'https://i.imgur.com/example5.jpg')">
+            <img src="手工八寶丸.jpg" alt="手工八寶丸">
+            <h3>手工八寶丸</h3>
+        </div>
+         <!-- 菜色 6 -->
+         <div class="dish-card" onclick="openModal('何首烏豬肚雞', '是一道深具滋補效果的湯品，採用 何首烏 和 豬肚雞 這兩種養生食材，精心熬製而成。何首烏 被譽為傳統中醫的 長生草，具有 補腎、養髮、延緩衰老 等功效。搭配 豬肚雞，這道湯品既有 雞肉的鮮美，又能充分發揮何首烏的滋補特性，營養豐富、口感細膩，是一款非常適合需要養生、補氣養血的人群食用的湯品。', 'https://i.imgur.com/example6.jpg')">
+            <img src="何首烏豬肚雞.jpg" alt="何首烏豬肚雞">
+            <h3>何首烏豬肚雞</h3>
+        </div>
+    </div>
+</section>
+
+<!-- 贈品介紹區 -->
+<section class="gift-section">
+    <h2 style="color: #d4af37;">🍷 早鳥預購限定贈禮</h2>
+    <img src="紅酒.jpg" alt="義大利12點半花草生活紅酒">
+    <div style="color: #fff;">
+        <h3>義大利 12點半花草生活紅酒 (Primitivo Puglia IGP)</h3>
+        <p>輕柔的Primitivo，口感細緻的花香、可可，些許尤加利葉與仙草于茶，酒體輕柔酸度怡人。</p>
+	<p>價值 $600 元，現在預購整套年菜免費送！(若提早贈送完以同價值紅酒替代)</p>
+    </div>
+</section>
+
+<div style="text-align: center; margin-top: 40px;">
+    <h2>📝 立即填寫預購單</h2>
+    <p>點擊下方按鈕，填寫 Google 表單完成訂購</p>
+    <a href="https://forms.gle/L7qNPQPCgz4fo6xi7" target="_blank" 
+       style="background-color: #d4af37; color: #000; padding: 20px 40px; text-decoration: none; font-size: 1.5em; font-weight: bold; border-radius: 5px; display: inline-block;">
+       前往填寫預購單
+    </a>
+</div>
+
+<footer style="text-align: center; padding: 20px; font-size: 0.8em; color: #ccc;">
+    <p>&copy; 統一專業通路業務處-2026 阿隆師年菜. All Rights Reserved.</p>
+    <p>未成年請勿飲酒，喝酒不開車。</p>
+</footer>
+</div>
+<!-- Modal 彈窗結構 -->
+<div id="dishModal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">&times;</span>
+<h2 id="modalTitle" style="color: #8a0c0c;"></h2>
+<img id="modalImg" src="" style="width:100%; max-height:300px; object-fit:cover; margin-bottom:15px; border-radius:5px;">
+<p id="modalDesc" style="line-height: 1.6;"></p>
+</div>
+</div>
+<script>
+// 計算總金額
+function calculateTotal() {
+const pricePerSet = 3500;
+const quantity = document.getElementById('quantity').value;
+const total = pricePerSet * quantity;
+document.getElementById('totalPriceDisplay').innerText = '總金額：NT$ ' + total.toLocaleString();
+}
+
+// 開啟彈窗
+function openModal(title, desc, imgSrc) {
+// 實際應用時，請將 imgSrc 替換為圖片真實網址
+// 這裡為了演示，暫時使用 placeholder 圖片
+const modal = document.getElementById('dishModal');
+document.getElementById('modalTitle').innerText = title;
+document.getElementById('modalDesc').innerText = desc;
+// document.getElementById('modalImg').src = imgSrc;
+// 暫時使用假圖以防破圖
+document.getElementById('modalImg').src = "https://via.placeholder.com/600x400?text=" + title;
+
+modal.style.display = "block";
+}
+
+// 關閉彈窗
+function closeModal() {
+document.getElementById('dishModal').style.display = "none";
+}
+
+// 點擊彈窗外部關閉
+window.onclick = function(event) {
+const modal = document.getElementById('dishModal');
+if (event.target == modal) {
+modal.style.display = "none";
+}
+}
+
+// 送出表單 (模擬)
+function submitOrder(event) {
+event.preventDefault();
+const name = document.getElementById('name').value;
+const phone = document.getElementById('phone').value;
+const date = document.getElementById('pickupDate').value;
+const qty = document.getElementById('quantity').value;
+const total = 3500 * qty;
+
+alert(`感謝您的預購！\n\n訂購人：${name}\n電話：${phone}\n取餐日期：${date}\n數量：${qty} 套\n總金額：NT$ ${total}\n\n我們會盡快與您聯繫確認訂單！`);
+}
+</script>
+</body>
+</html>
